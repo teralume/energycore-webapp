@@ -14,7 +14,7 @@ import { AppButtonComponent } from '../../../../shared/presentation/components/a
 export class AlertRuleCardComponent {
   @Input({ required: true }) rule!: AlertRule;
 
-  @Output() toggle = new EventEmitter<AlertRule>();
+  @Output() toggleRequested = new EventEmitter<AlertRule>();
   @Output() remove = new EventEmitter<number>();
 
   constructor(private readonly translate: TranslateService) {}

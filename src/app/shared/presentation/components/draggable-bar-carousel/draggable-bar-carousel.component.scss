@@ -206,6 +206,7 @@
     transform 180ms ease;
 }
 
+.draggable-bar-carousel__chip[aria-pressed="true"] .draggable-bar-carousel__tooltip,
 .draggable-bar-carousel__chip:hover .draggable-bar-carousel__tooltip,
 .draggable-bar-carousel__chip:focus-visible .draggable-bar-carousel__tooltip {
   opacity: 1;

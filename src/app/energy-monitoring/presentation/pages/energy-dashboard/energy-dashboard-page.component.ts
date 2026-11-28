@@ -1,5 +1,5 @@
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, inject, signal, PendingTasks } from '@angular/core';
 
 import { EnergyMonitoringFacade } from '../../../application/services/energy-monitoring.facade';
 import { EnergyReading } from '../../../domain/model/energy-reading.entity';
@@ -74,6 +74,8 @@ interface MetricCard {
   styleUrls: ['./energy-dashboard-page.component.scss'],
 })
 export class EnergyDashboardPageComponent implements OnInit, OnDestroy {
+  private readonly pendingTasks = inject(PendingTasks);
+
   readonly energyMonitoringFacade = inject(EnergyMonitoringFacade);
   private readonly activeWorkplaceContext = inject(ActiveWorkplaceContextService);
   private readonly workplaceFacade = inject(WorkplaceFacade);
@@ -547,7 +549,11 @@ export class EnergyDashboardPageComponent implements OnInit, OnDestroy {
     Math.max(0, this.latestReadings().length - this.visibleLatestReadings().length),
   );
 
-  async ngOnInit(): Promise<void> {
+  ngOnInit(): void {
+    this.pendingTasks.run(() => this.loadInitialData());
+  }
+
+  private async loadInitialData(): Promise<void> {
     const workplaceAlreadyLoaded =
       this.workplaceFacade.locations().length > 0 ||
       this.workplaceFacade.rooms().length > 0 ||

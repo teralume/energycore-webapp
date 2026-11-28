@@ -5,6 +5,8 @@ import {
   Inject,
   OnDestroy,
   OnInit,
+  inject,
+  PendingTasks,
 } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -77,6 +79,8 @@ interface TimeRangeOption extends WheelOption<string> {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ReportsPageComponent implements OnInit, OnDestroy {
+  private readonly pendingTasks = inject(PendingTasks);
+
   title = '';
   period: ConsumptionReportPeriod = 'MONTHLY';
   selectedReport: ConsumptionReport | null = null;
@@ -117,15 +121,19 @@ export class ReportsPageComponent implements OnInit, OnDestroy {
     });
   }
 
-  async ngOnInit(): Promise<void> {
-  await this.reportingFacade.loadReporting();
-
-  if (this.reportingFacade.error()) {
-    this.toastService.error(this.t('reporting.loadError'));
+  ngOnInit(): void {
+    this.pendingTasks.run(() => this.loadInitialData());
   }
 
-  this.changeDetectorRef.markForCheck();
-}
+  private async loadInitialData(): Promise<void> {
+    await this.reportingFacade.loadReporting();
+
+    if (this.reportingFacade.error()) {
+      this.toastService.error(this.t('reporting.loadError'));
+    }
+
+    this.changeDetectorRef.markForCheck();
+  }
 
   ngOnDestroy(): void {
     this.clearReportDetailCloseTimeout();

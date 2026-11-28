@@ -95,15 +95,15 @@
         />
       </label>
 
-      <label>
-        <span>{{ 'workplace.locations.form.typeLabel' | translate }}</span>
-        <app-dropdown
+      <div class="dropdown-field">
+        <span><label for="{{ typePicker.triggerId }}">{{ 'workplace.locations.form.typeLabel' | translate }}</label></span>
+        <app-dropdown #typePicker
           [options]="typeOptions"
           [value]="type"
           [placeholder]="'workplace.locations.form.typePlaceholder' | translate"
           (valueChange)="selectType($event)"
         />
-      </label>
+      </div>
 
       <label class="field-wide">
         <span>{{ 'workplace.locations.form.addressLabel' | translate }}</span>

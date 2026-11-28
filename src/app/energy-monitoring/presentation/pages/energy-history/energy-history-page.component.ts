@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, signal } from '@angular/core';
+import { Component, OnInit, computed, signal, inject, PendingTasks } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
@@ -41,6 +41,8 @@ type HistoryScope = 'ACTIVE_SEDE' | 'GLOBAL';
   styleUrls: ['./energy-history-page.component.scss'],
 })
 export class EnergyHistoryPageComponent implements OnInit {
+  private readonly pendingTasks = inject(PendingTasks);
+
   readonly pageSize = 20;
 
   readonly deviceNameFilter = signal('');
@@ -252,7 +254,11 @@ readonly sortOptions: DropdownOption[] = [
     private readonly uiPreferences: UiPreferencesService
   ) {}
 
-  async ngOnInit(): Promise<void> {
+  ngOnInit(): void {
+    this.pendingTasks.run(() => this.loadInitialData());
+  }
+
+  private async loadInitialData(): Promise<void> {
     await Promise.all([
       this.energyMonitoringFacade.loadReadings(),
       this.workplaceFacade.loadWorkplace(),
@@ -479,11 +485,7 @@ private historyExportFileName(): string {
 }
 
 private normalizeForFileName(value: string): string {
-  return value
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
+  return value.toLowerCase().match(/[a-z0-9]+/g)?.join('-') ?? '';
 }
 
 private t(key: string, params?: Record<string, unknown>): string {

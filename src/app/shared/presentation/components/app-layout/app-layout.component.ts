@@ -118,8 +118,8 @@ export class AppLayoutComponent {
     this.uiPreferences.toggleTheme();
   }
 
-  signOut(): void {
-    this.iamFacade.signOut();
+  signOut(): Promise<void> {
+    return this.iamFacade.signOut();
   }
 
   currentUserName(): string {

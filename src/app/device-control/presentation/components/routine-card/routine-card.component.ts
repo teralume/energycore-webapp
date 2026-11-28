@@ -32,7 +32,7 @@ export class RoutineCardComponent implements OnChanges, OnDestroy {
   @Input({ required: true }) routine!: Routine;
   @Input() removing = false;
 
-  @Output() toggle = new EventEmitter<Routine>();
+  @Output() toggleRequested = new EventEmitter<Routine>();
   @Output() remove = new EventEmitter<number>();
 
   powerTransition: RoutinePowerTransition = null;
@@ -141,7 +141,7 @@ export class RoutineCardComponent implements OnChanges, OnDestroy {
       return;
     }
 
-    this.toggle.emit(this.routine);
+    this.toggleRequested.emit(this.routine);
   }
 
   onRemove(): void {

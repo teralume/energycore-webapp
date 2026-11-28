@@ -36,20 +36,17 @@ export class UiPreferencesService {
       this.writeStorage(STORAGE_KEYS.language, language);
       this.writeStorage(LEGACY_LANGUAGE_KEY, language);
       this.translate.use(language);
-      this.persistRemotePreferences();
     });
 
     effect(() => {
       const darkMode = this.isDarkMode();
       this.applyTheme(darkMode ? 'dark' : 'light');
-      this.persistRemotePreferences();
     });
-
-    void this.loadRemotePreferences();
   }
 
   setLanguage(language: LanguageCode): void {
     this.currentLanguage.set(language);
+    this.persistRemotePreferences();
   }
 
   toggleLanguage(): void {
@@ -61,11 +58,12 @@ export class UiPreferencesService {
   }
 
   toggleTheme(): void {
-    this.isDarkMode.update((value) => !value);
+    this.setTheme(this.isDarkMode() ? 'light' : 'dark');
   }
 
   setTheme(theme: AppTheme): void {
     this.isDarkMode.set(theme === 'dark');
+    this.persistRemotePreferences();
   }
 
   private applyTheme(theme: AppTheme): void {
@@ -80,13 +78,13 @@ export class UiPreferencesService {
     this.writeStorage(STORAGE_KEYS.darkMode, String(theme === 'dark'));
   }
 
-  private async loadRemotePreferences(): Promise<void> {
+  async loadRemotePreferences(): Promise<void> {
     try {
       const preference = await firstValueFrom(this.uiPreferencesApi.getCurrent());
       if (this.isSupportedLanguage(preference.language)) {
         this.currentLanguage.set(preference.language);
       }
-      this.setTheme(preference.theme);
+      this.isDarkMode.set(preference.theme === 'dark');
     } catch {
       return;
     }

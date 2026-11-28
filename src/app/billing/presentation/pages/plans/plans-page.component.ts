@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject, PendingTasks } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 
@@ -27,6 +27,8 @@ import { ToastService } from '../../../../shared/application/services/toast.serv
   styleUrls: ['./plans-page.component.scss'],
 })
 export class PlansPageComponent implements OnInit {
+  private readonly pendingTasks = inject(PendingTasks);
+
   selectedPlan: Plan | null = null;
 
   constructor(
@@ -37,7 +39,11 @@ export class PlansPageComponent implements OnInit {
     private readonly router: Router
   ) {}
 
-  async ngOnInit(): Promise<void> {
+  ngOnInit(): void {
+    this.pendingTasks.run(() => this.loadInitialData());
+  }
+
+  private async loadInitialData(): Promise<void> {
     await this.billingFacade.loadBilling();
 
     if (this.billingFacade.error()) {

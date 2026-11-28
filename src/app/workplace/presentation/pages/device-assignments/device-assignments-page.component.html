@@ -48,25 +48,25 @@
     </div>
 
     <div class="movement-controls">
-      <label>
-        <span>{{ 'workplace.assignments.panels.roomOne' | translate }}</span>
-        <app-dropdown
+      <div class="dropdown-field">
+        <span><label for="{{ roomOneDropdownPicker.triggerId }}">{{ 'workplace.assignments.panels.roomOne' | translate }}</label></span>
+        <app-dropdown #roomOneDropdownPicker
           [options]="roomOneDropdownOptions"
           [value]="roomOneValue"
           [placeholder]="'workplace.selectRoom' | translate"
           (valueChange)="selectRoomOne($event)"
         />
-      </label>
+      </div>
 
-      <label>
-        <span>{{ 'workplace.assignments.panels.roomTwo' | translate }}</span>
-        <app-dropdown
+      <div class="dropdown-field">
+        <span><label for="{{ roomTwoDropdownPicker.triggerId }}">{{ 'workplace.assignments.panels.roomTwo' | translate }}</label></span>
+        <app-dropdown #roomTwoDropdownPicker
           [options]="roomTwoDropdownOptions"
           [value]="roomTwoValue"
           [placeholder]="'workplace.selectRoom' | translate"
           (valueChange)="selectRoomTwo($event)"
         />
-      </label>
+      </div>
     </div>
   </app-section-card>
 

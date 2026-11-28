@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit, inject, PendingTasks } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
@@ -57,6 +57,8 @@ interface PairingCodeOption {
   styleUrls: ['./devices-page.component.scss'],
 })
 export class DevicesPageComponent implements OnInit {
+  private readonly pendingTasks = inject(PendingTasks);
+
   name = '';
   selectedRoomId: number | null = null;
   type: DeviceType = 'PLUG';
@@ -206,7 +208,11 @@ export class DevicesPageComponent implements OnInit {
     private readonly translate: TranslateService
   ) {}
 
-  async ngOnInit(): Promise<void> {
+  ngOnInit(): void {
+    this.pendingTasks.run(() => this.loadInitialData());
+  }
+
+  private async loadInitialData(): Promise<void> {
     try {
       await this.workplaceFacade.loadWorkplace();
       this.activeWorkplaceContext.ensureActiveLocation(this.workplaceFacade.locations());

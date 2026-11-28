@@ -27,7 +27,7 @@ export class DeviceListComponent {
   @Input() canControlDevices = false;
   @Input() canManageDevices = false;
 
-  @Output() toggle = new EventEmitter<Device>();
+  @Output() toggleRequested = new EventEmitter<Device>();
   @Output() rename = new EventEmitter<Device>();
   @Output() remove = new EventEmitter<number>();
 

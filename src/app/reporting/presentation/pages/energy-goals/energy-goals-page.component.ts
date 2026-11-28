@@ -1,5 +1,5 @@
 import { DecimalPipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject, PendingTasks } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
@@ -49,6 +49,8 @@ import {
   styleUrls: ['./energy-goals-page.component.scss'],
 })
 export class EnergyGoalsPageComponent implements OnInit {
+  private readonly pendingTasks = inject(PendingTasks);
+
   createModalOpen = false;
   title = '';
   targetKilowattHours: number | null = null;
@@ -100,7 +102,11 @@ export class EnergyGoalsPageComponent implements OnInit {
     private readonly uiPreferences: UiPreferencesService
   ) {}
 
-  async ngOnInit(): Promise<void> {
+  ngOnInit(): void {
+    this.pendingTasks.run(() => this.loadInitialData());
+  }
+
+  private async loadInitialData(): Promise<void> {
     await Promise.all([
       this.reportingFacade.loadReporting(),
       this.workplaceFacade.loadWorkplace(),

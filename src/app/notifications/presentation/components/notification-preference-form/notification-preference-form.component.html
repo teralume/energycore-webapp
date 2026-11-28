@@ -77,14 +77,14 @@
     </div>
 
     <div class="preview-grid">
-      <label class="preview-field">
-        <span>{{ 'notificationPreferences.context' | translate }}</span>
-        <app-dropdown
+      <div class="dropdown-field preview-field">
+        <span><label for="{{ previewSourcePicker.triggerId }}">{{ 'notificationPreferences.context' | translate }}</label></span>
+        <app-dropdown #previewSourcePicker
           [options]="previewSourceOptions"
           [value]="previewSource"
           (valueChange)="updatePreviewSource($event)"
         />
-      </label>
+      </div>
 
       <label class="preview-slider">
         <span>{{ 'notificationPreferences.baseSignal' | translate }}</span>
@@ -138,14 +138,14 @@
       />
     </div>
 
-    <label class="level-field">
-      <span>{{ 'notificationPreferences.minimumLevel' | translate }}</span>
-      <app-dropdown
+    <div class="dropdown-field level-field">
+      <span><label for="{{ levelPicker.triggerId }}">{{ 'notificationPreferences.minimumLevel' | translate }}</label></span>
+      <app-dropdown #levelPicker
         [options]="levelOptions"
         [value]="minimumLevel"
         (valueChange)="updateMinimumLevel($event)"
       />
-    </label>
+    </div>
 
     <div class="chip-grid">
       @for (level of riskLevels; track level) {
@@ -212,14 +212,14 @@
     </div>
 
     <div class="control-grid">
-      <label class="level-field">
-        <span>{{ 'notificationPreferences.deliveryMode' | translate }}</span>
-        <app-dropdown
+      <div class="dropdown-field level-field">
+        <span><label for="{{ deliveryModePicker.triggerId }}">{{ 'notificationPreferences.deliveryMode' | translate }}</label></span>
+        <app-dropdown #deliveryModePicker
           [options]="deliveryModeOptions"
           [value]="defaultDeliveryMode"
           (valueChange)="updateDeliveryMode($event)"
         />
-      </label>
+      </div>
 
       <label class="number-field">
         <span>{{ 'notificationPreferences.cooldown' | translate }}</span>

@@ -29,7 +29,7 @@ export class DeviceCardComponent implements OnChanges, OnDestroy {
   @Input() canControlDevices = false;
   @Input() canManageDevices = false;
 
-  @Output() toggle = new EventEmitter<Device>();
+  @Output() toggleRequested = new EventEmitter<Device>();
   @Output() rename = new EventEmitter<Device>();
   @Output() remove = new EventEmitter<number>();
 
@@ -113,7 +113,7 @@ export class DeviceCardComponent implements OnChanges, OnDestroy {
       return;
     }
 
-    this.toggle.emit(this.device);
+    this.toggleRequested.emit(this.device);
   }
 
   onRemove(): void {

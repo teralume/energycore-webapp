@@ -182,7 +182,7 @@
   gap: 18px;
 }
 
-.modal-form label {
+.modal-form :is(label:not(.dropdown-field label), .dropdown-field) {
   display: grid;
   gap: 8px;
 }

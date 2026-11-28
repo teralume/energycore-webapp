@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild, inject, PendingTasks } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
@@ -52,6 +52,8 @@ interface MapDragState {
   styleUrls: ['./locations-page.component.scss'],
 })
 export class LocationsPageComponent implements OnInit {
+  private readonly pendingTasks = inject(PendingTasks);
+
   @ViewChild('mapViewport') private readonly mapViewport?: ElementRef<HTMLElement>;
 
   name = '';
@@ -86,8 +88,8 @@ export class LocationsPageComponent implements OnInit {
     private readonly translate: TranslateService
   ) {}
 
-  async ngOnInit(): Promise<void> {
-    await this.workplaceFacade.loadWorkplace();
+  ngOnInit(): void {
+    this.pendingTasks.run(() => this.workplaceFacade.loadWorkplace());
   }
 
   get typeOptions(): DropdownOption[] {

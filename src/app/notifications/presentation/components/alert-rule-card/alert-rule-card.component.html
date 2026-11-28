@@ -19,7 +19,7 @@
     <app-button
       [variant]="rule.enabled ? 'secondary' : 'primary'"
       size="sm"
-      (pressed)="toggle.emit(rule)"
+      (pressed)="toggleRequested.emit(rule)"
     >
       @if (rule.enabled) {
         {{ 'alertRules.disable' | translate }}
