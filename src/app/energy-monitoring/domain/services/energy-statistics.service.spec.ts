@@ -34,4 +34,9 @@ describe('EnergyStatisticsService', () => {
     expect(service.countHighReadings(readings)).toBe(1);
     expect(service.countNormalReadings(readings)).toBe(1);
   });
+
+  it('finds a later peak and handles an empty series', () => {
+    expect(service.findHighestReading([])).toBeNull();
+    expect(service.findHighestReading([readings[1], readings[0]])).toBe(readings[0]);
+  });
 });
