@@ -60,6 +60,7 @@ export class LocationsPageComponent implements OnInit {
   address = '';
   type: LocationType = 'HOME';
   createModalOpen = false;
+  locationFormSubmitted = false;
   selectedLatitude = -12.0464;
   selectedLongitude = -77.0428;
   addressSuggestions: AddressSuggestion[] = [];
@@ -170,6 +171,7 @@ export class LocationsPageComponent implements OnInit {
   }
 
   openCreateModal(): void {
+    this.locationFormSubmitted = false;
     this.createModalOpen = true;
   }
 
@@ -179,6 +181,9 @@ export class LocationsPageComponent implements OnInit {
   }
 
   async createLocation(): Promise<void> {
+    this.locationFormSubmitted = true;
+    if (!this.name.trim() || !this.address.trim()) return;
+
     const success = await this.workplaceFacade.createLocation({
       name: this.name,
       address: this.address,

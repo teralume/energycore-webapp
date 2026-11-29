@@ -137,6 +137,12 @@ export class EnergyDashboardPageComponent implements OnInit, OnDestroy {
     return this.energyDeviceIdsFallback();
   });
 
+  readonly hasAssignedRoom = computed(() => {
+    const locationId = this.activeLocationId();
+    return !!locationId && this.workplaceFacade.getCurrentDeviceAssignmentsForLocation(locationId)
+      .some(assignment => assignment.roomId != null);
+  });
+
   readonly allReadings = computed(() => this.energyMonitoringFacade.readings() ?? []);
 
   readonly readings = computed(() => {
