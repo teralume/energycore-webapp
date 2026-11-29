@@ -181,36 +181,36 @@
         </header>
 
         <div class="form-grid">
-          <label class="field">
-            <span>{{ 'operationModes.site' | translate }}</span>
-            <app-dropdown
+          <div class="dropdown-field field">
+            <span><label for="{{ locationPicker.triggerId }}">{{ 'operationModes.site' | translate }}</label></span>
+            <app-dropdown #locationPicker
               [options]="locationOptions"
               [value]="locationValue"
               [placeholder]="'operationModes.form.selectSite' | translate"
               (valueChange)="selectLocation($event)"
             />
-          </label>
+          </div>
 
-          <label class="field">
-            <span>{{ 'operationModes.form.applicationTitle' | translate }}</span>
-            <app-dropdown
+          <div class="dropdown-field field">
+            <span><label for="{{ applicationPicker.triggerId }}">{{ 'operationModes.form.applicationTitle' | translate }}</label></span>
+            <app-dropdown #applicationPicker
               [options]="applicationOptions"
               [value]="applicationScope"
               [placeholder]="'operationModes.form.applicationTitle' | translate"
               (valueChange)="selectApplication($event)"
             />
-          </label>
+          </div>
 
           @if (applicationScope === 'ROOM') {
-            <label class="field field--reveal">
-              <span>{{ 'devices.room' | translate }}</span>
-              <app-dropdown
+            <div class="dropdown-field field field--reveal">
+              <span><label for="{{ roomPicker.triggerId }}">{{ 'devices.room' | translate }}</label></span>
+              <app-dropdown #roomPicker
                 [options]="roomOptions"
                 [value]="roomValue"
                 [placeholder]="'operationModes.form.selectRoom' | translate"
                 (valueChange)="selectRoom($event)"
               />
-            </label>
+            </div>
           }
         </div>
       </section>
@@ -225,15 +225,15 @@
         </header>
 
         <div class="form-grid">
-          <label class="field">
-            <span>{{ 'operationModes.form.scheduleType' | translate }}</span>
-            <app-dropdown
+          <div class="dropdown-field field">
+            <span><label for="{{ schedulePicker.triggerId }}">{{ 'operationModes.form.scheduleType' | translate }}</label></span>
+            <app-dropdown #schedulePicker
               [options]="scheduleOptions"
               [value]="schedule"
               [placeholder]="'routines.time' | translate"
               (valueChange)="selectSchedule($event)"
             />
-          </label>
+          </div>
 
           @if (schedule === 'CUSTOM') {
             <div class="field field--reveal">
@@ -261,19 +261,19 @@
             <input name="routineName" [(ngModel)]="routineName" [placeholder]="'operationModes.form.routineNamePlaceholder' | translate" />
           </label>
 
-          <label class="field">
-            <span>{{ 'routines.form.target' | translate }}</span>
-            <app-dropdown
+          <div class="dropdown-field field">
+            <span><label for="{{ routineTargetTypePicker.triggerId }}">{{ 'routines.form.target' | translate }}</label></span>
+            <app-dropdown #routineTargetTypePicker
               [options]="routineTargetTypeOptions"
               [value]="routineTargetType"
               [placeholder]="'devices.type' | translate"
               (valueChange)="selectRoutineTargetType($event)"
             />
-          </label>
+          </div>
 
-          <label class="field">
-            <span>{{ getRoutineTargetTypeLabel() }}</span>
-            <app-dropdown
+          <div class="dropdown-field field">
+            <span><label for="{{ routineTargetPicker.triggerId }}">{{ getRoutineTargetTypeLabel() }}</label></span>
+            <app-dropdown #routineTargetPicker
               [options]="routineTargetOptions"
               [value]="routineTargetId ? '' + routineTargetId : null"
               [placeholder]="'operationModes.form.selectTarget' | translate"
@@ -284,17 +284,17 @@
                 {{ 'operationModes.form.noTargetsInScope' | translate }}
               </small>
             }
-          </label>
+          </div>
 
-          <label class="field">
-            <span>{{ 'routines.action' | translate }}</span>
-            <app-dropdown
+          <div class="dropdown-field field">
+            <span><label for="{{ routineActionPicker.triggerId }}">{{ 'routines.action' | translate }}</label></span>
+            <app-dropdown #routineActionPicker
               [options]="routineActionOptions"
               [value]="routineAction"
               [placeholder]="'routines.action' | translate"
               (valueChange)="selectRoutineAction($event)"
             />
-          </label>
+          </div>
 
           <div class="field routine-builder__time">
             <app-time-picker [label]="'routines.card.time' | translate" [(value)]="routineTime" />
@@ -392,25 +392,25 @@
         </header>
 
         <div class="form-grid">
-          <label class="field">
-            <span>{{ 'nav.rules' | translate }}</span>
-            <app-dropdown
+          <div class="dropdown-field field">
+            <span><label for="{{ rulePicker.triggerId }}">{{ 'nav.rules' | translate }}</label></span>
+            <app-dropdown #rulePicker
               [options]="ruleOptions"
               [value]="ruleProfileValue"
               [placeholder]="'nav.rules' | translate"
               (valueChange)="selectRuleProfile($event)"
             />
-          </label>
+          </div>
 
-          <label class="field">
-            <span>{{ 'nav.preferences' | translate }}</span>
-            <app-dropdown
+          <div class="dropdown-field field">
+            <span><label for="{{ preferencePicker.triggerId }}">{{ 'nav.preferences' | translate }}</label></span>
+            <app-dropdown #preferencePicker
               [options]="preferenceOptions"
               [value]="preferenceValue"
               [placeholder]="'nav.preferences' | translate"
               (valueChange)="selectPreference($event)"
             />
-          </label>
+          </div>
         </div>
 
         <div class="toggle-grid">

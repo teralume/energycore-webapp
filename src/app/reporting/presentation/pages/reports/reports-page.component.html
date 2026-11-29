@@ -46,7 +46,9 @@
     </div>
 
     <form class="form" (ngSubmit)="createReport()">
+      <label for="report-title">{{ 'reporting.reportTitle' | translate }}</label>
       <input
+        id="report-title"
         type="text"
         name="title"
         [(ngModel)]="title"

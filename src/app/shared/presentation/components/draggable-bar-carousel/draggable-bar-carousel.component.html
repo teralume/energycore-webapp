@@ -39,41 +39,47 @@
             <strong>{{ item.value }}</strong>
             <small>{{ item.caption }}</small>
           </button>
-        } @else {
-          <div
+        } @else if (item.title || item.subtitle || item.detail || item.meta) {
+          <button
+            type="button"
             class="draggable-bar-carousel__chip"
-            tabindex="0"
-            role="group"
+            [attr.aria-pressed]="pinnedDetailKey() === item.key"
+            [attr.aria-describedby]="detailPrefix + item.index"
+            (pointerdown)="onChipPointerDown($event)"
+            (click)="toggleDetail(item.key)"
             [attr.aria-label]="item.ariaLabel || item.title || item.value"
           >
             <strong>{{ item.value }}</strong>
             <small>{{ item.caption }}</small>
 
-            @if (item.title || item.subtitle || item.detail || item.meta) {
-              <span class="draggable-bar-carousel__tooltip" aria-hidden="true">
-                @if (item.eyebrow) {
-                  <span class="draggable-bar-carousel__tooltip-emoji">
-                    {{ item.eyebrow }}
-                  </span>
-                }
+            <span class="draggable-bar-carousel__tooltip" [id]="detailPrefix + item.index">
+              @if (item.eyebrow) {
+                <span class="draggable-bar-carousel__tooltip-emoji">
+                  {{ item.eyebrow }}
+                </span>
+              }
 
-                @if (item.title) {
-                  <strong>{{ item.title }}</strong>
-                }
+              @if (item.title) {
+                <strong>{{ item.title }}</strong>
+              }
 
-                @if (item.subtitle) {
-                  <small>{{ item.subtitle }}</small>
-                }
+              @if (item.subtitle) {
+                <small>{{ item.subtitle }}</small>
+              }
 
-                @if (item.detail) {
-                  <small>{{ item.detail }}</small>
-                }
+              @if (item.detail) {
+                <small>{{ item.detail }}</small>
+              }
 
-                @if (item.meta) {
-                  <small>{{ item.meta }}</small>
-                }
-              </span>
-            }
+              @if (item.meta) {
+                <small>{{ item.meta }}</small>
+              }
+            </span>
+          </button>
+        } @else {
+          <div class="draggable-bar-carousel__chip">
+            <strong>{{ item.value }}</strong>
+            <small>{{ item.caption }}</small>
           </div>
         }
       </article>

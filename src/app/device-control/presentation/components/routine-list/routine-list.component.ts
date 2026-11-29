@@ -18,7 +18,7 @@ export class RoutineListComponent {
   @Input() devices: Device[] = [];
   @Input() deviceGroups: DeviceGroup[] = [];
 
-  @Output() toggle = new EventEmitter<Routine>();
+  @Output() toggleRequested = new EventEmitter<Routine>();
   @Output() remove = new EventEmitter<number>();
 
   constructor(private readonly translate: TranslateService) {}
@@ -96,7 +96,7 @@ export class RoutineListComponent {
   }
 
   onToggle(routine: Routine): void {
-    this.toggle.emit(routine);
+    this.toggleRequested.emit(routine);
   }
 
   onRemove(routineId: number): void {

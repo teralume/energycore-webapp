@@ -435,7 +435,9 @@ export class IamFacade {
   }
 
   private isValidEmail(email: string): boolean {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+    const value = email.trim();
+    const [local, domain, extra] = value.split('@');
+    return Boolean(local && domain && extra === undefined && !/\s/.test(value) && domain.slice(1, -1).includes('.'));
   }
 
   private isAllowedEmailProvider(email: string): boolean {

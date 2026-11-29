@@ -56,7 +56,7 @@
           <app-routine-card
             [routine]="routine"
             [removing]="isRoutineRemoving(routine.id)"
-            (toggle)="toggleRoutine($event)"
+            (toggleRequested)="toggleRoutine($event)"
             (remove)="deleteRoutine($event)"
           />
         </div>
@@ -83,45 +83,45 @@
         />
       </label>
 
-      <label class="field">
-        <span>{{ 'routines.form.target' | translate }}</span>
-        <app-dropdown
+      <div class="dropdown-field field">
+        <span><label for="{{ targetTypePicker.triggerId }}">{{ 'routines.form.target' | translate }}</label></span>
+        <app-dropdown #targetTypePicker
           [options]="targetTypeOptions"
           [value]="targetType"
           [placeholder]="'routines.form.targetTypePlaceholder' | translate"
           (valueChange)="selectTargetType($event)"
         />
-      </label>
+      </div>
 
-      <label class="field">
-        <span>{{ targetLabel }}</span>
-        <app-dropdown
+      <div class="dropdown-field field">
+        <span><label for="{{ targetPicker.triggerId }}">{{ targetLabel }}</label></span>
+        <app-dropdown #targetPicker
           [options]="targetOptions"
           [value]="targetValue"
           [placeholder]="targetPlaceholder"
           (valueChange)="selectTarget($event)"
         />
-      </label>
+      </div>
 
-      <label class="field">
-        <span>{{ 'routines.action' | translate }}</span>
-        <app-dropdown
+      <div class="dropdown-field field">
+        <span><label for="{{ cleanActionPicker.triggerId }}">{{ 'routines.action' | translate }}</label></span>
+        <app-dropdown #cleanActionPicker
           [options]="cleanActionOptions"
           [value]="action"
           [placeholder]="'routines.action' | translate"
           (valueChange)="selectAction($event)"
         />
-      </label>
+      </div>
 
-      <label class="field">
-        <span>{{ 'routines.form.repetition' | translate }}</span>
-        <app-dropdown
+      <div class="dropdown-field field">
+        <span><label for="{{ repeatPicker.triggerId }}">{{ 'routines.form.repetition' | translate }}</label></span>
+        <app-dropdown #repeatPicker
           [options]="repeatOptions"
           [value]="repeatType"
           [placeholder]="'routines.form.repetition' | translate"
           (valueChange)="selectRepeatType($event)"
         />
-      </label>
+      </div>
 
       <div class="field">
         <app-time-picker

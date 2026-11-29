@@ -21,7 +21,8 @@ export class EnergyStatisticsService {
     if (readings.length === 0) return null;
 
     return readings.reduce((highest, current) =>
-      current.watts > highest.watts ? current : highest
+      current.watts > highest.watts ? current : highest,
+      readings[0],
     );
   }
 

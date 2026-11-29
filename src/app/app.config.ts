@@ -15,6 +15,8 @@ import { environment } from '../environments/environment';
 import { API_BASE_URL } from './shared/infrastructure/api/api-config';
 import { authInterceptor } from './shared/application/interceptors/auth.interceptor';
 import { IamFacade } from './iam/application/services/iam.facade';
+import { AuthSessionService } from './shared/application/services/auth-session.service';
+import { UiPreferencesService } from './shared/application/services/ui-preferences.service';
 import { DEFAULT_LANGUAGE } from './shared/infrastructure/constants/app-language';
 
 export const appConfig: ApplicationConfig = {
@@ -27,8 +29,12 @@ export const appConfig: ApplicationConfig = {
     {
       provide: APP_INITIALIZER,
       multi: true,
-      deps: [IamFacade],
-      useFactory: (iamFacade: IamFacade) => () => iamFacade.restoreSession(),
+      deps: [IamFacade, AuthSessionService, UiPreferencesService],
+      useFactory: (iam: IamFacade, session: AuthSessionService, preferences: UiPreferencesService) =>
+        async () => {
+          await iam.restoreSession();
+          if (session.isAuthenticated()) await preferences.loadRemotePreferences();
+        },
     },
 
     {

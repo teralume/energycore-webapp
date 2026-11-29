@@ -57,15 +57,15 @@
             <strong>{{ userStatusLabelKey(user) | translate }}</strong>
           </div>
 
-          <label class="access-user-card__selector">
-            <span>{{ 'settings.access.profileSelector' | translate }}</span>
-            <app-dropdown
+          <div class="dropdown-field access-user-card__selector">
+            <span><label for="{{ profilePicker.triggerId }}">{{ 'settings.access.profileSelector' | translate }}</label></span>
+            <app-dropdown #profilePicker
               [options]="profileOptions()"
               [value]="profileValue(user)"
               [placeholder]="'settings.access.profileSelector' | translate"
               (valueChange)="onProfileSelected(user, $event)"
             />
-          </label>
+          </div>
         </article>
       } @empty {
         <article class="compact-card">

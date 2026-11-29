@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject, PendingTasks } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
@@ -51,6 +51,8 @@ type TimePart = 'hour' | 'minute';
   styleUrls: ['./routines-page.component.scss'],
 })
 export class RoutinesPageComponent implements OnInit {
+  private readonly pendingTasks = inject(PendingTasks);
+
   name = '';
   targetType: RoutineTargetType = 'DEVICE';
   targetId: number | null = null;
@@ -154,7 +156,11 @@ export class RoutinesPageComponent implements OnInit {
     private readonly translate: TranslateService
   ) {}
 
-  async ngOnInit(): Promise<void> {
+  ngOnInit(): void {
+    this.pendingTasks.run(() => this.loadInitialData());
+  }
+
+  private async loadInitialData(): Promise<void> {
     await Promise.all([
       this.deviceControlFacade.loadDeviceControl(),
       this.workplaceFacade.loadWorkplace(),

@@ -318,7 +318,7 @@
           <app-empty-state
             [eyebrow]="'energyDashboard.noRoomsEyebrow' | translate"
             [title]="'energyDashboard.noRoomDataTitle' | translate"
-            [description]="'energyDashboard.noRoomDataDescription' | translate"
+            [description]="(hasAssignedRoom() ? 'energyDashboard.noAssignedRoomReadings' : 'energyDashboard.noRoomDataDescription') | translate"
             [compact]="true"
           />
         }

@@ -1,6 +1,6 @@
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, computed, inject } from '@angular/core';
+import { Component, OnInit, computed, inject, PendingTasks } from '@angular/core';
 
 import { DeviceControlFacade } from '../../../../device-control/application/services/device-control.facade';
 import { Device } from '../../../../device-control/domain/model/device.entity';
@@ -46,6 +46,8 @@ interface SetupStep {
   styleUrls: ['./home-page.component.scss'],
 })
 export class HomePageComponent implements OnInit {
+  private readonly pendingTasks = inject(PendingTasks);
+
   readonly workplaceFacade = inject(WorkplaceFacade);
   readonly deviceControlFacade = inject(DeviceControlFacade);
   readonly energyMonitoringFacade = inject(EnergyMonitoringFacade);
@@ -369,7 +371,11 @@ export class HomePageComponent implements OnInit {
     this.setupProgress().completed === this.setupProgress().total
   );
 
-  async ngOnInit(): Promise<void> {
+  ngOnInit(): void {
+    this.pendingTasks.run(() => this.loadInitialData());
+  }
+
+  private async loadInitialData(): Promise<void> {
     await Promise.all([
       this.workplaceFacade.loadWorkplace(),
       this.deviceControlFacade.loadDeviceControl(),

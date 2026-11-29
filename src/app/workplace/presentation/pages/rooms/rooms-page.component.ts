@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject, PendingTasks } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
@@ -33,6 +33,8 @@ import { RoomCardComponent } from '../../components/room-card/room-card.componen
   styleUrls: ['./rooms-page.component.scss'],
 })
 export class RoomsPageComponent implements OnInit {
+  private readonly pendingTasks = inject(PendingTasks);
+
   name = '';
   createModalOpen = false;
   private readonly defaultRoomFloor = 'General';
@@ -46,7 +48,11 @@ export class RoomsPageComponent implements OnInit {
     private readonly translate: TranslateService
   ) {}
 
-  async ngOnInit(): Promise<void> {
+  ngOnInit(): void {
+    this.pendingTasks.run(() => this.loadInitialData());
+  }
+
+  private async loadInitialData(): Promise<void> {
     await this.workplaceFacade.loadWorkplace();
     this.activeWorkplaceContext.ensureActiveLocation(this.workplaceFacade.locations());
 

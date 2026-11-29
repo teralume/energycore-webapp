@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject, PendingTasks } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 import { AccessPermission } from '../../../domain/model/access-permission.model';
@@ -17,12 +17,18 @@ import { SettingsSectionComponent } from '../../../../shared/presentation/compon
   styleUrls: ['../settings-page.shared.scss'],
 })
 export class AccessPageComponent implements OnInit {
+  private readonly pendingTasks = inject(PendingTasks);
+
   constructor(
     readonly iamFacade: IamFacade,
     private readonly translate: TranslateService
   ) {}
 
-  async ngOnInit(): Promise<void> {
+  ngOnInit(): void {
+    this.pendingTasks.run(() => this.loadInitialData());
+  }
+
+  private async loadInitialData(): Promise<void> {
     await this.iamFacade.loadAccessProfiles();
     await this.iamFacade.loadManagedUsers();
   }

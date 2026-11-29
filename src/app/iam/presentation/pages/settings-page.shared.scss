@@ -23,12 +23,12 @@ p {
   width: 100%;
 }
 
-label {
+:is(label:not(.dropdown-field label), .dropdown-field) {
   display: grid;
   gap: 8px;
 }
 
-label span,
+:is(label:not(.dropdown-field label), .dropdown-field) span,
 .compact-card > span,
 .account-details span {
   color: var(--accent-color);

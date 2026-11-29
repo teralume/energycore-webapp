@@ -21,15 +21,15 @@
           (checkedChange)="setDarkMode($event)"
         />
 
-        <label class="language-field">
-          <span>{{ 'settings.platform.language' | translate }}</span>
-          <app-dropdown
+        <div class="dropdown-field language-field">
+          <span><label for="{{ languagePicker.triggerId }}">{{ 'settings.platform.language' | translate }}</label></span>
+          <app-dropdown #languagePicker
             [options]="languageOptions"
             [value]="currentLanguage"
             [placeholder]="'settings.platform.language' | translate"
             (valueChange)="selectLanguage($event)"
           />
-        </label>
+        </div>
       </div>
     </app-settings-section>
 

@@ -28,6 +28,9 @@ export type DropdownTone = 'default' | 'info' | 'success' | 'warning' | 'critica
   styleUrls: ['./app-dropdown.component.scss'],
 })
 export class AppDropdownComponent implements OnDestroy {
+  private static nextInstanceId = 0;
+  readonly triggerId = 'ec-dropdown-' + AppDropdownComponent.nextInstanceId++;
+
   @ViewChild('dropdownTrigger') private readonly dropdownTrigger?: ElementRef<HTMLElement>;
   @ViewChild('dropdownMenu') private readonly dropdownMenu?: ElementRef<HTMLElement>;
 

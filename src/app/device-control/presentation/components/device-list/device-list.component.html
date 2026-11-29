@@ -38,7 +38,7 @@
               [removing]="isDeviceRemoving(device.id)"
               [canControlDevices]="canControlDevices"
               [canManageDevices]="canManageDevices"
-              (toggle)="toggle.emit($event)"
+              (toggleRequested)="toggleRequested.emit($event)"
               (rename)="rename.emit($event)"
               (remove)="remove.emit($event)"
             />

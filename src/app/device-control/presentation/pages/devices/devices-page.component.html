@@ -83,7 +83,7 @@
       [removingDeviceIds]="removingDeviceIds"
       [canControlDevices]="canControlDevices"
       [canManageDevices]="canManageDevices"
-      (toggle)="toggleDevice($event)"
+      (toggleRequested)="toggleDevice($event)"
       (rename)="openRenameModal($event)"
       (remove)="deleteDevice($event)"
     />
@@ -117,25 +117,25 @@
         />
       </label>
 
-      <label class="field">
-        <span>{{ 'devices.room' | translate }}</span>
-        <app-dropdown
+      <div class="dropdown-field field">
+        <span><label for="{{ roomPicker.triggerId }}">{{ 'devices.room' | translate }}</label></span>
+        <app-dropdown #roomPicker
           [options]="roomOptions"
           [value]="roomValue"
           [placeholder]="'devices.room' | translate"
           (valueChange)="selectRoom($event)"
         />
-      </label>
+      </div>
 
-      <label class="field">
-        <span>{{ 'devices.type' | translate }}</span>
-        <app-dropdown
+      <div class="dropdown-field field">
+        <span><label for="{{ deviceTypePicker.triggerId }}">{{ 'devices.type' | translate }}</label></span>
+        <app-dropdown #deviceTypePicker
           [options]="deviceTypeOptions"
           [value]="type"
           [placeholder]="'devices.type' | translate"
           (valueChange)="selectDeviceType($event)"
         />
-      </label>
+      </div>
 
       <div class="field">
         <app-number-stepper
@@ -197,15 +197,15 @@
         />
       </label>
 
-      <label class="field">
-        <span>{{ 'devices.room' | translate }}</span>
-        <app-dropdown
+      <div class="dropdown-field field">
+        <span><label for="{{ roomPickerEdit.triggerId }}">{{ 'devices.room' | translate }}</label></span>
+        <app-dropdown #roomPickerEdit
           [options]="roomOptions"
           [value]="roomValue"
           [placeholder]="'devices.room' | translate"
           (valueChange)="selectRoom($event)"
         />
-      </label>
+      </div>
 
       <div class="pairing-options">
         <span>{{ 'devices.pair.availableTitle' | translate }}</span>

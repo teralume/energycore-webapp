@@ -54,7 +54,7 @@
 
 .section-eyebrow,
 .map-field__copy span,
-.modal-form label > span {
+.modal-form :is(label:not(.dropdown-field label), .dropdown-field) > span {
   color: var(--accent-color);
   font-size: 0.72rem;
   font-weight: 950;
@@ -78,7 +78,7 @@
   grid-column: 1 / -1;
 }
 
-.modal-form label,
+.modal-form :is(label:not(.dropdown-field label), .dropdown-field),
 .map-field {
   display: grid;
   gap: 8px;

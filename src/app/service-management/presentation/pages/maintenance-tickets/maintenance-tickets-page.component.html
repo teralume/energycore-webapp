@@ -92,25 +92,25 @@
     (closed)="closeMaintenanceModal()"
   >
     <form class="modal-form" (ngSubmit)="createTicket()">
-      <label>
-        <span>{{ 'routines.device' | translate }}</span>
-        <app-dropdown
+      <div class="dropdown-field">
+        <span><label for="{{ devicePicker.triggerId }}">{{ 'routines.device' | translate }}</label></span>
+        <app-dropdown #devicePicker
           [options]="deviceOptions"
           [value]="deviceValue"
           [placeholder]="'routines.selectDevice' | translate"
           (valueChange)="selectDevice($event)"
         />
-      </label>
+      </div>
 
-      <label>
-        <span>{{ 'devices.type' | translate }}</span>
-        <app-dropdown
+      <div class="dropdown-field">
+        <span><label for="{{ typePicker.triggerId }}">{{ 'devices.type' | translate }}</label></span>
+        <app-dropdown #typePicker
           [options]="typeOptions"
           [value]="type"
           [placeholder]="'serviceManagement.maintenanceType' | translate"
           (valueChange)="selectType($event)"
         />
-      </label>
+      </div>
 
       <label>
         <span>{{ 'serviceManagement.reason' | translate }}</span>
