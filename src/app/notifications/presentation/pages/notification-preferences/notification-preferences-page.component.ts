@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject, PendingTasks } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 import { NotificationsFacade } from '../../../application/services/notifications.facade';
@@ -26,14 +26,16 @@ import { EmptyStateComponent } from '../../../../shared/presentation/components/
   styleUrls: ['./notification-preferences-page.component.scss'],
 })
 export class NotificationPreferencesPageComponent implements OnInit {
+  private readonly pendingTasks = inject(PendingTasks);
+
   constructor(
     readonly notificationsFacade: NotificationsFacade,
     private readonly toastService: ToastService,
     private readonly translate: TranslateService
   ) {}
 
-  async ngOnInit(): Promise<void> {
-    await this.notificationsFacade.loadNotifications();
+  ngOnInit(): void {
+    this.pendingTasks.run(() => this.notificationsFacade.loadNotifications());
   }
 
   async savePreference(command: UpdateNotificationPreferenceCommand): Promise<void> {

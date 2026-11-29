@@ -61,50 +61,50 @@
         />
       </label>
 
-      <label class="setting-field">
-        <span>{{ 'alertRules.metric' | translate }}</span>
-        <app-dropdown
+      <div class="dropdown-field setting-field">
+        <span><label for="{{ metricPicker.triggerId }}">{{ 'alertRules.metric' | translate }}</label></span>
+        <app-dropdown #metricPicker
           [options]="metricOptions"
           [value]="newRuleMetric"
           (valueChange)="updateMetric($event)"
         />
-      </label>
+      </div>
 
-      <label class="setting-field">
-        <span>{{ 'alertRules.condition' | translate }}</span>
-        <app-dropdown
+      <div class="dropdown-field setting-field">
+        <span><label for="{{ conditionPicker.triggerId }}">{{ 'alertRules.condition' | translate }}</label></span>
+        <app-dropdown #conditionPicker
           [options]="conditionOptions"
           [value]="newRuleCondition"
           (valueChange)="updateCondition($event)"
         />
-      </label>
+      </div>
 
-      <label class="setting-field">
-        <span>{{ 'alerts.level' | translate }}</span>
-        <app-dropdown
+      <div class="dropdown-field setting-field">
+        <span><label for="{{ levelPicker.triggerId }}">{{ 'alerts.level' | translate }}</label></span>
+        <app-dropdown #levelPicker
           [options]="levelOptions"
           [value]="newRuleLevel"
           (valueChange)="updateLevel($event)"
         />
-      </label>
+      </div>
 
-      <label class="setting-field">
-        <span>{{ 'alertRules.scope' | translate }}</span>
-        <app-dropdown
+      <div class="dropdown-field setting-field">
+        <span><label for="{{ scopePicker.triggerId }}">{{ 'alertRules.scope' | translate }}</label></span>
+        <app-dropdown #scopePicker
           [options]="scopeOptions"
           [value]="newRuleScope"
           (valueChange)="updateScope($event)"
         />
-      </label>
+      </div>
 
-      <label class="setting-field">
-        <span>{{ 'alertRules.criterion' | translate }}</span>
-        <app-dropdown
+      <div class="dropdown-field setting-field">
+        <span><label for="{{ evaluatorPicker.triggerId }}">{{ 'alertRules.criterion' | translate }}</label></span>
+        <app-dropdown #evaluatorPicker
           [options]="evaluatorOptions"
           [value]="newRuleEvaluator"
           (valueChange)="updateEvaluator($event)"
         />
-      </label>
+      </div>
 
       <app-number-stepper
         [label]="'alertRules.threshold' | translate"
@@ -146,7 +146,7 @@
         @for (rule of rules; track rule.id) {
           <app-alert-rule-card
             [rule]="rule"
-            (toggle)="toggleRule($event)"
+            (toggleRequested)="toggleRule($event)"
             (remove)="deleteRule($event)"
           />
         } @empty {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject, PendingTasks } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 import { DeviceControlFacade } from '../../../../device-control/application/services/device-control.facade';
@@ -36,6 +36,8 @@ interface RoomPanel {
   styleUrls: ['./device-assignments-page.component.scss'],
 })
 export class DeviceAssignmentsPageComponent implements OnInit {
+  private readonly pendingTasks = inject(PendingTasks);
+
   roomOneValue: string | null = null;
   roomTwoValue: string | null = null;
   draggedAssignmentId: number | null = null;
@@ -50,7 +52,11 @@ export class DeviceAssignmentsPageComponent implements OnInit {
     private readonly translate: TranslateService
   ) {}
 
-  async ngOnInit(): Promise<void> {
+  ngOnInit(): void {
+    this.pendingTasks.run(() => this.loadInitialData());
+  }
+
+  private async loadInitialData(): Promise<void> {
     await Promise.all([
       this.workplaceFacade.loadWorkplace(),
       this.deviceControlFacade.loadDeviceControl(),

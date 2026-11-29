@@ -39,6 +39,9 @@ export class DraggableBarCarouselComponent implements OnChanges {
   @Input() followLatest = false;
   @Output() itemSelected = new EventEmitter<DraggableBarCarouselItem>();
 
+  private static nextId = 0;
+  readonly detailPrefix = 'ec-bar-detail-' + DraggableBarCarouselComponent.nextId++ + '-';
+  readonly pinnedDetailKey = signal<string | null>(null);
   readonly dragging = signal(false);
   readonly momentum = signal(false);
   readonly autoAdvancing = signal(false);
@@ -198,6 +201,10 @@ export class DraggableBarCarouselComponent implements OnChanges {
     this.dragging.set(false);
     this.activePointerId = null;
     this.startInertia();
+  }
+
+  toggleDetail(key: string): void {
+    this.pinnedDetailKey.update(previous => previous === key ? null : key);
   }
 
   onChipPointerDown(event: PointerEvent): void {

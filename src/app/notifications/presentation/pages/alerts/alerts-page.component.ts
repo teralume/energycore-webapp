@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject, PendingTasks } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 import { NotificationsFacade } from '../../../application/services/notifications.facade';
@@ -31,6 +31,8 @@ type AlertFilter = 'ALL' | 'UNREAD' | AlertLevel;
   styleUrls: ['./alerts-page.component.scss'],
 })
 export class AlertsPageComponent implements OnInit {
+  private readonly pendingTasks = inject(PendingTasks);
+
   selectedFilter: AlertFilter = 'ALL';
 
   readonly filterOptions: DropdownOption[] = [
@@ -50,8 +52,8 @@ export class AlertsPageComponent implements OnInit {
     private readonly translate: TranslateService
   ) {}
 
-  async ngOnInit(): Promise<void> {
-    await this.refresh();
+  ngOnInit(): void {
+    this.pendingTasks.run(() => this.refresh());
   }
 
   async refresh(): Promise<void> {

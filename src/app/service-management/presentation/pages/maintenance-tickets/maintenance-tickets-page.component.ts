@@ -1,5 +1,5 @@
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject, PendingTasks } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import { DeviceControlFacade } from '../../../../device-control/application/services/device-control.facade';
@@ -38,6 +38,8 @@ import { MaintenanceTicketCardComponent } from '../../components/maintenance-tic
   styleUrls: ['./maintenance-tickets-page.component.scss'],
 })
 export class MaintenanceTicketsPageComponent implements OnInit {
+  private readonly pendingTasks = inject(PendingTasks);
+
   deviceId: number | null = null;
   type: MaintenanceTicketType = 'INSPECTION';
   description = '';
@@ -93,7 +95,11 @@ export class MaintenanceTicketsPageComponent implements OnInit {
     private readonly translate: TranslateService
   ) {}
 
-  async ngOnInit(): Promise<void> {
+  ngOnInit(): void {
+    this.pendingTasks.run(() => this.loadInitialData());
+  }
+
+  private async loadInitialData(): Promise<void> {
     await this.serviceManagementFacade.loadServiceManagement();
 
     if (this.serviceManagementFacade.error()) {

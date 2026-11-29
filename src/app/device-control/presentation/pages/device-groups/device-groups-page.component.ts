@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject, PendingTasks } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
@@ -56,6 +56,8 @@ interface DeviceGroupRoomSection {
   styleUrls: ['./device-groups-page.component.scss'],
 })
 export class DeviceGroupsPageComponent implements OnInit {
+  private readonly pendingTasks = inject(PendingTasks);
+
   name = '';
   description = '';
   selectedDeviceIds: number[] = [];
@@ -72,7 +74,11 @@ export class DeviceGroupsPageComponent implements OnInit {
     private readonly translate: TranslateService
   ) {}
 
-  async ngOnInit(): Promise<void> {
+  ngOnInit(): void {
+    this.pendingTasks.run(() => this.loadInitialData());
+  }
+
+  private async loadInitialData(): Promise<void> {
     try {
       await Promise.all([
         this.deviceControlFacade.loadDeviceControl(),

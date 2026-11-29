@@ -89,28 +89,38 @@
         <input
           type="text"
           name="name"
+          [attr.aria-invalid]="locationFormSubmitted && !name.trim()"
+          [attr.aria-describedby]="locationFormSubmitted && !name.trim() ? 'location-name-error' : null"
           [(ngModel)]="name"
           [placeholder]="'workplace.locations.form.namePlaceholder' | translate"
           required
         />
+        @if (locationFormSubmitted && !name.trim()) {
+          <small id="location-name-error" role="alert">{{ 'workplace.nameRequired' | translate }}</small>
+        }
       </label>
 
-      <label>
-        <span>{{ 'workplace.locations.form.typeLabel' | translate }}</span>
-        <app-dropdown
+      <div class="dropdown-field">
+        <span><label for="{{ typePicker.triggerId }}">{{ 'workplace.locations.form.typeLabel' | translate }}</label></span>
+        <app-dropdown #typePicker
           [options]="typeOptions"
           [value]="type"
           [placeholder]="'workplace.locations.form.typePlaceholder' | translate"
           (valueChange)="selectType($event)"
         />
-      </label>
+      </div>
 
       <label class="field-wide">
         <span>{{ 'workplace.locations.form.addressLabel' | translate }}</span>
         <div class="address-search">
+          @if (locationFormSubmitted && !address.trim()) {
+            <small id="location-address-error" role="alert">{{ 'workplace.addressRequired' | translate }}</small>
+          }
           <input
             type="text"
             name="address"
+            [attr.aria-invalid]="locationFormSubmitted && !address.trim()"
+            [attr.aria-describedby]="locationFormSubmitted && !address.trim() ? 'location-address-error' : null"
             [ngModel]="address"
             (ngModelChange)="onAddressChange($event)"
             [placeholder]="'workplace.locations.form.addressPlaceholder' | translate"

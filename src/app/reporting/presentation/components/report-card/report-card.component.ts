@@ -41,10 +41,9 @@ export class ReportCardComponent {
       return this.t('reporting.reportFallbackTitle');
     }
 
-    return title
-      .replace(/\s*\|\s*\d{4}-\d{2}-\d{2}\s*\/\s*\d{4}-\d{2}-\d{2}.*/g, '')
-      .replace(/\s*\|\s*\d{2}\/\d{2}\/\d{4}\s*\/\s*\d{2}\/\d{2}\/\d{4}.*/g, '')
-      .trim();
+    const dateRange = /\|\s*(?:\d{4}-\d{2}-\d{2}\s*\/\s*\d{4}-\d{2}-\d{2}|\d{2}\/\d{2}\/\d{4}\s*\/\s*\d{2}\/\d{2}\/\d{4})/;
+    const rangeStart = title.search(dateRange);
+    return rangeStart < 0 ? title : title.slice(0, rangeStart).trimEnd();
   }
 
   periodLabel(period: ConsumptionReportPeriod): string {

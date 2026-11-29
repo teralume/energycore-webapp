@@ -21,7 +21,8 @@ export class ReportSummaryService {
     if (reports.length === 0) return null;
 
     return reports.reduce((highest, current) =>
-      current.highestWatts > highest.highestWatts ? current : highest
+      current.highestWatts > highest.highestWatts ? current : highest,
+      reports[0],
     );
   }
 }

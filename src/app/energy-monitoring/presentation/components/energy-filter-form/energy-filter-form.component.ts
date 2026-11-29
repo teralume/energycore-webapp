@@ -14,7 +14,7 @@ import { AppButtonComponent } from '../../../../shared/presentation/components/a
 })
 export class EnergyFilterFormComponent {
   @Output() rangeChanged = new EventEmitter<EnergyReadingsFilterCriteria>();
-  @Output() reset = new EventEmitter<void>();
+  @Output() resetRequested = new EventEmitter<void>();
 
   startDate = '';
   endDate = '';
@@ -50,7 +50,7 @@ export class EnergyFilterFormComponent {
   onReset(): void {
     this.startDate = '';
     this.endDate = '';
-    this.reset.emit();
+    this.resetRequested.emit();
   }
 
   private toInputDate(date: Date): string {

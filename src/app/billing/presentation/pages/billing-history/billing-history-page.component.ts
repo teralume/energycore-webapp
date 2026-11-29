@@ -1,5 +1,5 @@
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject, PendingTasks } from '@angular/core';
 
 import { BillingFacade } from '../../../application/services/billing.facade';
 
@@ -28,6 +28,8 @@ import { SubscriptionStatus } from '../../../domain/model/subscription.entity';
   styleUrls: ['./billing-history-page.component.scss'],
 })
 export class BillingHistoryPageComponent implements OnInit {
+  private readonly pendingTasks = inject(PendingTasks);
+
   constructor(
     readonly billingFacade: BillingFacade,
     private readonly toastService: ToastService,
@@ -36,7 +38,11 @@ export class BillingHistoryPageComponent implements OnInit {
     private readonly uiPreferences: UiPreferencesService
   ) {}
 
-  async ngOnInit(): Promise<void> {
+  ngOnInit(): void {
+    this.pendingTasks.run(() => this.loadInitialData());
+  }
+
+  private async loadInitialData(): Promise<void> {
     await this.billingFacade.loadBilling();
 
     if (this.billingFacade.error()) {

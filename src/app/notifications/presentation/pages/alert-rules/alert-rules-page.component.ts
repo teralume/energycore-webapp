@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, PendingTasks } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
@@ -45,6 +45,8 @@ import {
   styleUrls: ['./alert-rules-page.component.scss'],
 })
 export class AlertRulesPageComponent implements OnInit, OnDestroy {
+  private readonly pendingTasks = inject(PendingTasks);
+
   newRuleName = '';
   newRuleMetric: AlertRuleMetric = 'WATTS';
   newRuleCondition: AlertRuleCondition = 'GREATER_OR_EQUAL_THAN';
@@ -105,8 +107,8 @@ export class AlertRulesPageComponent implements OnInit, OnDestroy {
     private readonly translate: TranslateService
   ) {}
 
-  async ngOnInit(): Promise<void> {
-    await this.notificationsFacade.loadNotifications();
+  ngOnInit(): void {
+    this.pendingTasks.run(() => this.notificationsFacade.loadNotifications());
   }
 
   ngOnDestroy(): void {

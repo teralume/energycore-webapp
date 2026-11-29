@@ -102,15 +102,15 @@
         ></textarea>
       </label>
 
-      <label>
-        <span>{{ 'serviceManagement.priority' | translate }}</span>
-        <app-dropdown
+      <div class="dropdown-field">
+        <span><label for="{{ priorityPicker.triggerId }}">{{ 'serviceManagement.priority' | translate }}</label></span>
+        <app-dropdown #priorityPicker
           [options]="priorityOptions"
           [value]="priority"
           [placeholder]="'serviceManagement.priority' | translate"
           (valueChange)="selectPriority($event)"
         />
-      </label>
+      </div>
 
       <div class="form-actions">
         <app-button
