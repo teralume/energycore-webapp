@@ -42,6 +42,7 @@ export const appConfig: ApplicationConfig = {
       useValue: environment.apiBaseUrl,
     },
 
+    // PRUEBA FLUJO
     provideTranslateService({
       loader: provideTranslateHttpLoader({
         prefix: '/assets/i18n/',
