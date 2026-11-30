@@ -43,7 +43,7 @@
     "createLocationAction": "Crear sede"
   },
   "auth": {
-    "loginEyebrow": "Bienvenido de nuevo",
+    "loginEyebrow": "Jean Franck",
     "loginTitle": "Iniciar sesión",
     "loginSubtitle": "Accede a tu panel de EnergyCore para gestionar dispositivos, rutinas y consumo de energía.",
     "registerEyebrow": "Crear acceso",
